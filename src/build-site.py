@@ -48,7 +48,7 @@ os.makedirs(OUT + "/img/v4", exist_ok=True)
 io.open(OUT + "/index.html", "w", encoding="utf-8").write(page)
 io.open(OUT + "/.nojekyll", "w").write("")
 
-used = set(re.findall(r'src="img/v4/([^"]+)"', page))
+used = set(re.findall(r'(?:src|srcset)="img/v4/([^"]+)"', page))
 for f in sorted(used):
     shutil.copy2("img/v4/" + f, OUT + "/img/v4/" + f)
 
